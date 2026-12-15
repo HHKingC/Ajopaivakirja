@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fi">
+<head th:replace="~{fragments :: head('Auto')}"></head>
+<body>
+<div class="shell">
+<aside th:replace="~{fragments :: sidebar('trucks')}"></aside>
+<main class="content">
+    <div class="page-head"><h1 th:text="${formTitle}">Uusi auto</h1></div>
+
+    <form class="panel form-panel" th:action="@{${formAction}}" th:object="${truckForm}" method="post">
+
+        <fieldset>
+            <legend>Perustiedot</legend>
+            <div class="grid2">
+                <div class="field">
+                    <label for="name">Nimi</label>
+                    <input id="name" type="text" th:field="*{name}" placeholder="Esim. Pekka">
+                    <span class="error" th:errors="*{name}"></span>
+                </div>
+                <div class="field">
+                    <label for="licensePlate">Rekisterinumero</label>
+                    <input id="licensePlate" type="text" th:field="*{licensePlate}" placeholder="ABC-123">
+                    <span class="error" th:errors="*{licensePlate}"></span>
+                </div>
+                <div class="field">
+                    <label for="brand">Merkki</label>
+                    <input id="brand" type="text" th:field="*{brand}" placeholder="Scania">
+                    <span class="error" th:errors="*{brand}"></span>
+                </div>
+                <div class="field">
+                    <label for="model">Malli</label>
+                    <input id="model" type="text" th:field="*{model}" placeholder="S 730">
+                    <span class="error" th:errors="*{model}"></span>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Tekniset tiedot</legend>
+            <div class="grid2">
+                <div class="field">
+                    <label for="horsepower">Teho (hv)</label>
+                    <input id="horsepower" type="number" min="0" th:field="*{horsepower}">
+                    <span class="error" th:errors="*{horsepower}"></span>
+                </div>
+                <div class="field">
+                    <label for="fuelTankLiters">Tankin koko (l)</label>
+                    <input id="fuelTankLiters" type="number" min="0" th:field="*{fuelTankLiters}">
+                    <span class="error" th:errors="*{fuelTankLiters}"></span>
+                </div>
+                <div class="field">
+                    <label for="odometerKm">Mittarilukema (km)</label>
+                    <input id="odometerKm" type="number" min="0" th:field="*{odometerKm}">
+                    <span class="hint">Keikkojen kilometrit lisätään tähän automaattisesti.</span>
+                    <span class="error" th:errors="*{odometerKm}"></span>
+                </div>
+                <div class="field">
+                    <label for="purchasePrice">Ostohinta (€)</label>
+                    <input id="purchasePrice" type="number" min="0" th:field="*{purchasePrice}">
+                    <span class="error" th:errors="*{purchasePrice}"></span>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Ulkoasu ja muistiinpanot</legend>
+            <div class="field" style="max-width:180px">
+                <label for="color">Auton väri</label>
+                <input id="color" type="color" th:field="*{color}">
+                <span class="error" th:errors="*{color}"></span>
+            </div>
+            <div class="field">
+                <label for="notes">Muistiinpanot</label>
+                <textarea id="notes" rows="3" th:field="*{notes}"></textarea>
+                <span class="error" th:errors="*{notes}"></span>
+            </div>
+        </fieldset>
+
+        <div class="form-actions">
+            <button class="btn" type="submit">Tallenna auto</button>
+            <a class="btn ghost" th:href="@{/trucks}">Peruuta</a>
+        </div>
+    </form>
+</main>
+</div>
+</body>
+</html>

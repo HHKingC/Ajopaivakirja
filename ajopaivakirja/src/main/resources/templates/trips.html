@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fi">
+<head th:replace="~{fragments :: head('Yleiskatsaus')}"></head>
+<body>
+<div class="shell">
+<aside th:replace="~{fragments :: sidebar('trips')}"></aside>
+<main class="content">
+
+    <div class="page-head">
+        <div>
+            <h1>Yleiskatsaus</h1>
+            <p class="muted">Kaikki keikkasi ja niiden tulokset.</p>
+        </div>
+        <div class="row">
+            <a class="btn ghost" th:href="@{/trips/export.csv}" th:if="${!trips.isEmpty()}">Lataa CSV</a>
+            <a class="btn" th:href="@{/trips/new}">Uusi keikka</a>
+        </div>
+    </div>
+
+    <!-- Tyhjä tila: ohjataan ensimmäiseen toimintoon -->
+    <div class="panel empty" th:if="${trips.isEmpty()}">
+        <h2>Ensimmäinen keikka odottaa</h2>
+        <p class="muted">Lisää auto ja kirjaa ensimmäinen keikkasi, niin tilastot ilmestyvät tähän.</p>
+        <div class="row" style="justify-content:center">
+            <a class="btn" th:href="@{/trips/new}">Kirjaa keikka</a>
+            <a class="btn ghost" th:href="@{/trucks/new}">Lisää auto</a>
+        </div>
+    </div>
+
+    <!-- Yhteenveto: laskee StatsService -->
+    <dl class="figures" th:if="${!trips.isEmpty()}">
+        <div><dt>Keikkoja</dt><dd th:text="${stats.tripCount()}">0</dd></div>
+        <div><dt>Ajettu</dt><dd><span th:text="${#numbers.formatInteger(stats.totalKm(), 1, 'WHITESPACE')}">0</span><small>km</small></dd></div>
+        <div><dt>Keskikulutus</dt><dd><span th:text="${stats.avgConsumption()}">0</span><small>l/100 km</small></dd></div>
+        <div><dt>Tuotto</dt><dd><span th:text="${stats.profitPerKm()}">0</span><small>€/km</small></dd></div>
+        <div><dt>Tulos yhteensä</dt>
+            <dd th:classappend="${stats.totalProfit() >= 0} ? 'pos' : 'neg'">
+                <span th:text="${#numbers.formatInteger(stats.totalProfit(), 1, 'WHITESPACE')}">0</span><small>€</small></dd></div>
+    </dl>
+
+    <section class="panel" th:if="${!trips.isEmpty()}">
+        <div class="panel-head">
+            <h2>Viimeisimpien keikkojen tulos</h2>
+            <span class="muted" th:text="${bars.size()} + ' keikkaa'">12 keikkaa</span>
+        </div>
+        <div class="chart" role="img" aria-label="Pylväskaavio keikkojen tuloksista">
+            <div class="col" th:each="b : ${bars}" th:title="${b.label()} + ': ' + ${b.profit()} + ' €'">
+                <div class="bar" th:classappend="${b.profit() < 0} ? 'loss'" th:style="'height:' + ${b.heightPct()} + '%'"></div>
+            </div>
+        </div>
+        <div class="best" th:if="${stats.bestRoute() != null}">
+            <span>Tuottavin reitti</span>
+            <strong th:text="${stats.bestRoute()}">A → B</strong>
+            <span class="num" th:classappend="${stats.bestRouteProfit() >= 0} ? 'pos' : 'neg'" th:text="${stats.bestRouteProfit()} + ' €'">0 €</span>
+        </div>
+    </section>
+
+    <section class="panel" th:if="${!trips.isEmpty()}">
+        <div class="panel-head"><h2>Kaikki keikat</h2></div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Päivä</th><th>Reitti</th><th>Auto</th>
+                    <th class="r">Matka</th><th class="r">l/100 km</th>
+                    <th class="r">Tulos</th><th class="r">Vauriot</th><th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="t : ${trips}">
+                    <td th:text="${t.tripDate}">2026-01-01</td>
+                    <td><span class="route" th:text="${t.startCity} + ' → ' + ${t.endCity}">A → B</span>
+                        <span class="sub" th:if="${t.cargo != null and !t.cargo.isBlank()}" th:text="${t.cargo}">Rahti</span></td>
+                    <td>
+                        <span th:if="${t.truck != null}">
+                            <span class="swatch" th:style="'background:' + ${t.truck.color}"></span><span th:text="${t.truck.name}">Auto</span>
+                        </span>
+                        <span class="muted" th:if="${t.truck == null}">–</span>
+                    </td>
+                    <td class="r" th:text="${t.distanceKm} + ' km'">0</td>
+                    <td class="r" th:text="${t.consumptionPer100Km}">0</td>
+                    <td class="r" th:classappend="${t.profit >= 0} ? 'pos' : 'neg'" th:text="${t.profit} + ' €'">0</td>
+                    <td class="r" th:text="${t.damagePercent} + ' %'">0 %</td>
+                    <td>
+                        <div class="actions">
+                            <a class="btn ghost sm" th:href="@{/trips/{id}/edit(id=${t.id})}">Muokkaa</a>
+                            <form th:action="@{/trips/{id}/delete(id=${t.id})}" method="post"
+                                  onsubmit="return confirm('Poistetaanko keikka?');">
+                                <button class="btn danger sm" type="submit">Poista</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</div>
+</body>
+</html>

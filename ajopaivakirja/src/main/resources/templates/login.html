@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fi">
+<head th:replace="~{fragments :: head('Kirjaudu')}"></head>
+<body class="public">
+<header th:replace="~{fragments :: topbar}"></header>
+<main class="auth">
+    <div class="panel">
+        <h1>Kirjaudu sisään</h1>
+        <!-- Spring Security lisää ?error tai ?logout -parametrin osoitteeseen -->
+        <div class="notice bad" th:if="${param.error}">Käyttäjätunnus tai salasana on väärin.</div>
+        <div class="notice" th:if="${param.logout}">Olet kirjautunut ulos.</div>
+        <div class="notice" th:if="${param.registered}">Tunnus luotu. Voit nyt kirjautua.</div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="field">
+                <label for="username">Käyttäjätunnus</label>
+                <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+            </div>
+            <div class="field">
+                <label for="password">Salasana</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="btn" type="submit" style="width:100%;justify-content:center">Kirjaudu</button>
+        </form>
+        <p class="alt">Ei vielä tunnusta? <a th:href="@{/register}">Luo tunnus</a></p>
+    </div>
+</main>
+</body>
+</html>

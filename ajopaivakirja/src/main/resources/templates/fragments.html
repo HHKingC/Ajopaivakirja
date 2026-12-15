@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fi">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title th:text="${title} + ' – Ajoloki'">Ajoloki</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- Sivupalkki kirjautuneille. Parametri "active" kertoo, mikä linkki korostetaan. -->
+<aside class="side" th:fragment="sidebar(active)">
+    <a class="brand" th:href="@{/}"><i></i>Ajoloki</a>
+    <nav aria-label="Päävalikko">
+        <a th:href="@{/trips}" th:classappend="${active == 'trips'} ? 'on'">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            Yleiskatsaus
+        </a>
+        <a th:href="@{/trucks}" th:classappend="${active == 'trucks'} ? 'on'">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+            Autot
+        </a>
+        <a th:href="@{/trips/new}" th:classappend="${active == 'new'} ? 'on'">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Uusi keikka
+        </a>
+    </nav>
+    <div class="me">
+        <span th:text="${#authentication.name}">kuski</span>
+        <form th:action="@{/logout}" method="post"><button type="submit">Kirjaudu ulos</button></form>
+    </div>
+</aside>
+
+<!-- Ylälista julkisille sivuille (etusivu, kirjautuminen, rekisteröityminen) -->
+<header class="topbar" th:fragment="topbar">
+    <a class="brand" th:href="@{/}"><i></i>Ajoloki</a>
+    <nav>
+        <a sec:authorize="isAuthenticated()" class="btn sm" th:href="@{/trips}">Avaa päiväkirja</a>
+        <a sec:authorize="!isAuthenticated()" th:href="@{/login}">Kirjaudu</a>
+        <a sec:authorize="!isAuthenticated()" class="btn sm" th:href="@{/register}">Luo tunnus</a>
+    </nav>
+</header>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fi">
+<head th:replace="~{fragments :: head('Luo tunnus')}"></head>
+<body class="public">
+<header th:replace="~{fragments :: topbar}"></header>
+<main class="auth">
+    <div class="panel">
+        <h1>Luo tunnus</h1>
+        <form th:action="@{/register}" th:object="${registerForm}" method="post">
+            <div class="field">
+                <label for="username">Käyttäjätunnus</label>
+                <input id="username" th:field="*{username}" type="text" autocomplete="username">
+                <span class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></span>
+            </div>
+            <div class="field">
+                <label for="password">Salasana</label>
+                <input id="password" th:field="*{password}" type="password" autocomplete="new-password">
+                <span class="hint muted">Vähintään 8 merkkiä</span>
+                <span class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+            </div>
+            <div class="field">
+                <label for="passwordAgain">Salasana uudelleen</label>
+                <input id="passwordAgain" th:field="*{passwordAgain}" type="password" autocomplete="new-password">
+                <span class="error" th:if="${#fields.hasErrors('passwordAgain')}" th:errors="*{passwordAgain}"></span>
+            </div>
+            <button class="btn" type="submit" style="width:100%;justify-content:center">Luo tunnus</button>
+        </form>
+        <p class="alt">Onko sinulla jo tunnus? <a th:href="@{/login}">Kirjaudu</a></p>
+    </div>
+</main>
+</body>
+</html>

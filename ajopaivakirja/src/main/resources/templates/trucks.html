@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fi">
+<head th:replace="~{fragments :: head('Autot')}"></head>
+<body>
+<div class="shell">
+<aside th:replace="~{fragments :: sidebar('trucks')}"></aside>
+<main class="content">
+
+    <div class="page-head">
+        <div>
+            <h1>Autot</h1>
+            <p class="muted">Tallenna autojesi tiedot ja seuraa kunkin tuottoa.</p>
+        </div>
+        <a class="btn" th:href="@{/trucks/new}">Lisää auto</a>
+    </div>
+
+    <div class="panel empty" th:if="${trucks.isEmpty()}">
+        <h2>Ei vielä autoja</h2>
+        <p class="muted">Lisää ensimmäinen autosi, niin voit valita sen keikoille.</p>
+        <a class="btn" th:href="@{/trucks/new}">Lisää auto</a>
+    </div>
+
+    <div class="trucks" th:if="${!trucks.isEmpty()}">
+        <!-- Yksi kortti per auto. Korostusväri tulee auton omasta värivalinnasta. -->
+        <article class="truck" th:each="t : ${trucks}" th:with="s=${truckStats.get(t.id)}">
+            <div class="stripe" th:style="'background:' + ${t.color}"></div>
+            <div class="body">
+                <div class="top">
+                    <div>
+                        <h2 th:text="${t.name}">Pekka</h2>
+                        <span class="muted" th:text="${((t.brand ?: '') + ' ' + (t.model ?: '')).trim()}"
+                              th:if="${t.brand != null or t.model != null}">Scania S</span>
+                    </div>
+                    <span class="reg" th:if="${t.licensePlate != null and !t.licensePlate.isBlank()}">
+                        <i>FIN</i><b th:text="${t.licensePlate}">ABC-123</b>
+                    </span>
+                </div>
+
+                <div>
+                    <div class="odo"><span th:text="${#numbers.formatInteger(t.odometerKm + s.totalKm(), 1, 'WHITESPACE')}">0</span><small>km</small></div>
+                    <span class="muted" style="font-size:.85rem">Mittarilukema</span>
+                </div>
+
+                <dl class="facts">
+                    <div><dt>Keikkoja</dt><dd th:text="${s.tripCount()}">0</dd></div>
+                    <div><dt>Keskikulutus</dt><dd th:text="${s.tripCount() > 0 ? s.avgConsumption() + ' l/100 km' : '–'}">–</dd></div>
+                    <div><dt>Tulos</dt>
+                        <dd th:classappend="${s.totalProfit() >= 0} ? 'pos' : 'neg'"
+                            th:text="${s.tripCount() > 0 ? s.totalProfit() + ' €' : '–'}">–</dd></div>
+                    <div><dt>Teho</dt><dd th:text="${t.horsepower != null ? t.horsepower + ' hv' : '–'}">–</dd></div>
+                    <div><dt>Tankki</dt><dd th:text="${t.fuelTankLiters != null ? t.fuelTankLiters + ' l' : '–'}">–</dd></div>
+                    <div><dt>Ostohinta</dt><dd th:text="${t.purchasePrice != null ? #numbers.formatInteger(t.purchasePrice, 1, 'WHITESPACE') + ' €' : '–'}">–</dd></div>
+                </dl>
+
+                <p class="note" th:if="${t.notes != null and !t.notes.isBlank()}" th:text="${t.notes}">Muistiinpano</p>
+            </div>
+            <footer>
+                <a class="btn ghost sm" th:href="@{/trucks/{id}/edit(id=${t.id})}">Muokkaa</a>
+                <form th:action="@{/trucks/{id}/delete(id=${t.id})}" method="post"
+                      onsubmit="return confirm('Poistetaanko auto? Sen keikat säilyvät.');">
+                    <button class="btn danger sm" type="submit">Poista</button>
+                </form>
+            </footer>
+        </article>
+    </div>
+</main>
+</div>
+</body>
+</html>

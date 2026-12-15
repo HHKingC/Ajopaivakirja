@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-AjopaivakirjaApplication<fi.example-ajopaivakirja>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "fi.example.ajopaivakirja.AjopaivakirjaApplication",
+            "projectName": "fi.example-ajopaivakirja",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

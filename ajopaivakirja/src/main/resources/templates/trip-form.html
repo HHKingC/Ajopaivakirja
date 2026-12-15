@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fi">
+<head th:replace="~{fragments :: head('Keikka')}"></head>
+<body>
+<div class="shell">
+<aside th:replace="~{fragments :: sidebar('new')}"></aside>
+<main class="content">
+    <div class="page-head"><h1 th:text="${formTitle}">Uusi keikka</h1></div>
+
+    <!-- Sama lomake palvelee sekä lisäystä että muokkausta: osoite tulee controllerilta -->
+    <form class="panel form-panel" th:action="@{${formAction}}" th:object="${tripForm}" method="post">
+
+        <fieldset>
+            <legend>Reitti</legend>
+            <div class="grid2">
+                <div class="field">
+                    <label for="startCity">Mistä</label>
+                    <input id="startCity" type="text" th:field="*{startCity}">
+                    <span class="error" th:errors="*{startCity}"></span>
+                </div>
+                <div class="field">
+                    <label for="endCity">Minne</label>
+                    <input id="endCity" type="text" th:field="*{endCity}">
+                    <span class="error" th:errors="*{endCity}"></span>
+                </div>
+                <div class="field">
+                    <label for="tripDate">Päivämäärä</label>
+                    <input id="tripDate" type="date" th:field="*{tripDate}">
+                    <span class="error" th:errors="*{tripDate}"></span>
+                </div>
+                <div class="field">
+                    <label for="distanceKm">Matka (km)</label>
+                    <input id="distanceKm" type="number" min="1" th:field="*{distanceKm}">
+                    <span class="error" th:errors="*{distanceKm}"></span>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Auto ja rahti</legend>
+            <div class="grid2">
+                <div class="field">
+                    <label for="truckId">Auto</label>
+                    <select id="truckId" th:field="*{truckId}">
+                        <option value="">Ei valittu</option>
+                        <option th:each="tr : ${trucks}" th:value="${tr.id}"
+                                th:text="${tr.licensePlate != null and !tr.licensePlate.isBlank()} ? ${tr.name + ' (' + tr.licensePlate + ')'} : ${tr.name}">Pekka</option>
+                    </select>
+                    <span class="hint" th:if="${trucks.isEmpty()}">
+                        Ei vielä autoja. <a th:href="@{/trucks/new}">Lisää ensimmäinen auto</a>
+                    </span>
+                </div>
+                <div class="field">
+                    <label for="cargo">Rahti</label>
+                    <input id="cargo" type="text" th:field="*{cargo}">
+                    <span class="error" th:errors="*{cargo}"></span>
+                </div>
+                <div class="field">
+                    <label for="damagePercent">Vauriot (%)</label>
+                    <input id="damagePercent" type="number" min="0" max="100" th:field="*{damagePercent}">
+                    <span class="error" th:errors="*{damagePercent}"></span>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Polttoaine ja talous</legend>
+            <div class="grid2">
+                <div class="field">
+                    <label for="fuelLiters">Polttoaine (l)</label>
+                    <input id="fuelLiters" type="number" step="0.1" min="0" th:field="*{fuelLiters}">
+                    <span class="error" th:errors="*{fuelLiters}"></span>
+                </div>
+                <div class="field">
+                    <label for="fuelCost">Polttoainekulut (€)</label>
+                    <input id="fuelCost" type="number" min="0" th:field="*{fuelCost}">
+                    <span class="error" th:errors="*{fuelCost}"></span>
+                </div>
+                <div class="field">
+                    <label for="income">Tulot (€)</label>
+                    <input id="income" type="number" min="0" th:field="*{income}">
+                    <span class="error" th:errors="*{income}"></span>
+                </div>
+            </div>
+            <div class="field">
+                <label for="notes">Muistiinpanot</label>
+                <textarea id="notes" rows="3" th:field="*{notes}"></textarea>
+                <span class="error" th:errors="*{notes}"></span>
+            </div>
+        </fieldset>
+
+        <div class="form-actions">
+            <button class="btn" type="submit">Tallenna keikka</button>
+            <a class="btn ghost" th:href="@{/trips}">Peruuta</a>
+        </div>
+    </form>
+</main>
+</div>
+</body>
+</html>

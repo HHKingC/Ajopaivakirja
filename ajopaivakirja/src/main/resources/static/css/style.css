@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Ajoloki – ulkoasu
+   Väripaletti: syvä petrolinsininen, kehyksettömät valkoiset pinnat ja
+   rekisterikilven meripihkankeltainen korostus. Tumma teema seuraa laitteen asetusta.
+   ========================================================================== */
+:root {
+  --bg: #f1f4f5;
+  --surface: #ffffff;
+  --surface-2: #f6f8f9;
+  --ink: #0e1a20;
+  --muted: #5d6f77;
+  --line: #e0e7ea;
+  --petrol: #0b5d6b;
+  --petrol-dark: #083f49;
+  --petrol-soft: #e3f1f3;
+  --amber: #ffb400;
+  --ok: #117a49;
+  --bad: #c0362c;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(14, 26, 32, .05), 0 12px 32px -16px rgba(14, 26, 32, .18);
+  --font: "Manrope", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1215; --surface: #121c21; --surface-2: #16232a;
+    --ink: #e8f0f2; --muted: #93a7af; --line: #22333b;
+    --petrol: #46bccd; --petrol-dark: #0b2a31; --petrol-soft: #123139;
+    --ok: #4fcf92; --bad: #ff8d83;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px -16px rgba(0, 0, 0, .6);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: var(--petrol); }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; margin: 0; }
+h1 { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 800; }
+h2 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0 0 1rem; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 6px; }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Sovelluskehys: sivupalkki + sisältö ---------- */
+.shell { display: grid; grid-template-columns: 252px 1fr; min-height: 100vh; }
+.side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 2rem; padding: 1.5rem 1rem; background: var(--petrol-dark); color: #e8f4f6; }
+.brand { display: flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; color: #fff; text-decoration: none; padding: 0 .5rem; }
+.brand i { width: 14px; height: 14px; border-radius: 4px; background: var(--amber); display: block; }
+.side nav { display: flex; flex-direction: column; gap: .25rem; }
+.side nav a { display: flex; align-items: center; gap: .75rem; padding: .65rem .8rem; border-radius: var(--radius-sm); color: #c5dde2; text-decoration: none; font-weight: 600; transition: background .15s, color .15s; }
+.side nav a:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.side nav a.on { background: rgba(255, 255, 255, .14); color: #fff; }
+.side nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.side .me { margin-top: auto; padding: .9rem .8rem 0; border-top: 1px solid rgba(255, 255, 255, .14); display: flex; flex-direction: column; gap: .6rem; }
+.side .me span { font-weight: 700; color: #fff; }
+.side .me form { margin: 0; }
+.side .me button { all: unset; cursor: pointer; color: #9fc2c9; font-weight: 600; }
+.side .me button:hover { color: #fff; text-decoration: underline; }
+
+.content { padding: 2rem clamp(1rem, 3vw, 2.75rem) 4rem; max-width: 1180px; width: 100%; }
+.page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.page-head p { margin: .25rem 0 0; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+
+/* ---------- Painikkeet ---------- */
+.btn { display: inline-flex; align-items: center; gap: .4rem; font: inherit; font-weight: 700; padding: .62rem 1.15rem; border: 1.5px solid var(--petrol); background: var(--petrol); color: #fff; border-radius: 999px; cursor: pointer; text-decoration: none; transition: transform .12s, background .15s; }
+@media (prefers-color-scheme: dark) { .btn { color: #06242a; } }
+.btn:hover { transform: translateY(-1px); background: var(--petrol-dark); border-color: var(--petrol-dark); color: #fff; }
+.btn.ghost { background: transparent; color: var(--petrol); }
+.btn.ghost:hover { background: var(--petrol-soft); color: var(--petrol); }
+.btn.danger { background: transparent; color: var(--bad); border-color: transparent; }
+.btn.danger:hover { background: rgba(192, 54, 44, .1); color: var(--bad); }
+.btn.sm { padding: .3rem .8rem; font-size: .88rem; }
+
+/* ---------- Pinnat ---------- */
+.panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.4rem; margin-bottom: 1.5rem; }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; gap: 1rem; }
+
+/* Tunnusluvut: yksi leveä paneeli, väliviivat erottimina */
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 0 0 1.5rem; padding: 0; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.figures > div { padding: 1.2rem 1.4rem; border-left: 1px solid var(--line); }
+.figures > div:first-child { border-left: 0; }
+.figures dt { color: var(--muted); font-size: .85rem; font-weight: 600; }
+.figures dd { margin: .15rem 0 0; font-size: 1.85rem; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.figures dd small { font-size: .85rem; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: .15rem; }
+.pos { color: var(--ok); }
+.neg { color: var(--bad); }
+
+/* Tulos-kaavio: pelkkää CSS:ää, ei JavaScriptiä */
+.chart { display: flex; align-items: flex-end; gap: .5rem; height: 160px; padding-top: .5rem; }
+.chart .col { flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; }
+.chart .bar { width: 100%; border-radius: 6px 6px 2px 2px; background: var(--petrol); min-height: 6px; transition: filter .15s; }
+.chart .bar.loss { background: var(--bad); }
+.chart .col:hover .bar { filter: brightness(1.2); }
+.best { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); }
+.best strong { color: var(--ink); }
+
+/* Taulukko */
+.table-wrap { overflow-x: auto; margin: 0 -.4rem; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: .8rem; color: var(--muted); font-weight: 700; padding: .5rem .8rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: .85rem .8rem; border-bottom: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--surface-2); }
+th.r, td.r { text-align: right; }
+td .route { font-weight: 700; }
+td .sub { display: block; color: var(--muted); font-size: .85rem; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: .45rem; vertical-align: baseline; }
+.actions { display: flex; gap: .2rem; justify-content: flex-end; }
+.actions form { margin: 0; }
+
+/* ---------- Rekisterikilpi (tämän sivuston tunnusmerkki) ---------- */
+.reg { display: inline-flex; align-items: stretch; background: #fff; color: #111; border: 2px solid #111; border-radius: 6px; overflow: hidden; font-weight: 800; letter-spacing: .1em; line-height: 1; }
+.reg i { font-style: normal; background: #1a47b8; color: #ffd84d; font-size: .6rem; letter-spacing: .04em; padding: .35rem .35rem; display: flex; align-items: flex-end; }
+.reg b { padding: .38rem .7rem; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+
+/* ---------- Autokortit ---------- */
+.trucks { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.25rem; }
+.truck { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
+.truck .stripe { height: 8px; }
+.truck .body { padding: 1.3rem 1.4rem; display: flex; flex-direction: column; gap: 1.1rem; flex: 1; }
+.truck h2 { font-size: 1.35rem; font-weight: 800; }
+.truck .top { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; }
+.truck .odo { font-size: 2.1rem; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+.truck .odo small { font-size: .9rem; color: var(--muted); font-weight: 600; letter-spacing: 0; margin-left: .2rem; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1rem; margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+.facts dt { font-size: .78rem; color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.truck .note { color: var(--muted); font-size: .92rem; margin: 0; }
+.truck footer { display: flex; justify-content: space-between; padding: .7rem 1rem; border-top: 1px solid var(--line); background: var(--surface-2); }
+.truck footer form { margin: 0; }
+
+/* ---------- Lomakkeet ---------- */
+.form-panel { max-width: 760px; }
+fieldset { border: 0; padding: 0; margin: 0 0 1.75rem; }
+legend { font-weight: 800; font-size: 1.05rem; padding: 0; margin-bottom: .9rem; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.1rem; }
+.field { display: flex; flex-direction: column; margin-bottom: 1rem; }
+.field label { font-weight: 700; font-size: .9rem; margin-bottom: .3rem; }
+.field input, .field select, .field textarea { font: inherit; padding: .65rem .8rem; border: 1.5px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--ink); transition: border-color .15s, background .15s; width: 100%; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--petrol); background: var(--surface); }
+.field input[type=color] { padding: .2rem; height: 46px; cursor: pointer; }
+.field .hint { color: var(--muted); font-size: .85rem; margin-top: .25rem; }
+.error { color: var(--bad); font-size: .85rem; margin-top: .25rem; font-weight: 600; }
+.notice { padding: .8rem 1rem; border-radius: var(--radius-sm); background: var(--petrol-soft); margin-bottom: 1rem; font-weight: 600; }
+.notice.bad { background: rgba(192, 54, 44, .12); color: var(--bad); }
+.form-actions { display: flex; gap: .6rem; margin-top: .5rem; }
+
+.empty { text-align: center; padding: 3rem 1rem; }
+.empty h2 { font-size: 1.3rem; margin-bottom: .4rem; }
+
+/* ---------- Julkiset sivut: ylälista, etusivu, kirjautuminen ---------- */
+.public { min-height: 100vh; display: flex; flex-direction: column; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 4vw, 3rem); }
+.topbar .brand { color: var(--ink); }
+.topbar nav { display: flex; gap: 1.2rem; align-items: center; }
+.topbar nav a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 700; }
+.topbar nav a:not(.btn):hover { color: var(--petrol); }
+.topbar form { margin: 0; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem) 3rem; max-width: 1240px; margin: 0 auto; width: 100%; }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 4.4rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.02; margin-bottom: 1.2rem; }
+.hero .lead { font-size: 1.2rem; color: var(--muted); max-width: 44ch; margin-bottom: 1.8rem; }
+
+/* Esimerkkipaneeli etusivulla */
+.mock { background: var(--surface); border-radius: 22px; box-shadow: var(--shadow), 0 40px 80px -40px rgba(11, 93, 107, .45); padding: 1.5rem; }
+.mock .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
+.mock .route { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; }
+.mock .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.2rem 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.mock .trio b { display: block; font-size: 1.4rem; letter-spacing: -.02em; }
+.mock .trio span { font-size: .8rem; color: var(--muted); font-weight: 600; }
+.mock .chart { height: 90px; }
+.mock .tag { font-size: .8rem; color: var(--muted); margin: 1rem 0 0; }
+
+.points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1240px; margin: 1rem auto 4rem; padding: 0 clamp(1rem, 4vw, 3rem); width: 100%; }
+.points div { border-top: 3px solid var(--ink); padding-top: 1rem; }
+.points h3 { font-size: 1.1rem; margin-bottom: .4rem; }
+.points p { color: var(--muted); margin: 0; }
+
+.auth { flex: 1; display: grid; place-items: center; padding: 1.5rem 1rem 4rem; }
+.auth .panel { width: 100%; max-width: 440px; padding: 2rem; }
+.auth h1 { font-size: 1.8rem; margin-bottom: 1.2rem; }
+.auth .alt { text-align: center; margin: 1.2rem 0 0; color: var(--muted); }
+
+/* ---------- Mobiili ---------- */
+@media (max-width: 860px) {
+  .shell { grid-template-columns: 1fr; }
+  .side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .8rem 1rem; }
+  .side nav { flex-direction: row; flex: 1; overflow-x: auto; }
+  .side nav a { padding: .5rem .7rem; white-space: nowrap; }
+  .side .me { margin: 0; border: 0; padding: 0; flex-direction: row; align-items: center; }
+  .hero { grid-template-columns: 1fr; }
+  .points { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+@media (max-width: 560px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .figures > div { border-left: 0; border-top: 1px solid var(--line); }
+  .figures > div:first-child { border-top: 0; }
+  .side .me span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
